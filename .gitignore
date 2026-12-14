@@ -33,6 +33,9 @@ dist/
 *.tmp
 *.bak
 
-# Local data
-data/
-output/
+# Local bank inputs and generated outputs at the repository root
+/data/
+/output/
+
+# Source inventories can contain restricted filenames and fingerprints
+*.source-inventory.json
