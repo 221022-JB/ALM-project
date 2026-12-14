@@ -1,0 +1,38 @@
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Security
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Node.js
+node_modules/
+dist/
+.next/
+
+# IDE
+.vscode/
+.idea/
+
+# Logs
+*.log
+*.tmp
+*.bak
+
+# Local data
+data/
+output/
