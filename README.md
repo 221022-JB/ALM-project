@@ -30,3 +30,5 @@ Git에는 비밀값이 없는 설정 예시(`.env.example`, `config/alm.example.
 | [ASSUMPTIONS.md](ASSUMPTIONS.md) · [OPEN_QUESTIONS.md](OPEN_QUESTIONS.md) | 연구 가정과 업무 확인 항목 |
 | [pyproject.toml](pyproject.toml) | 패키지 메타데이터 및 빌드 설정 |
 | [AGENTS.md](agents.md) | 프로젝트 개발 지침. Git에는 기존 파일명 `agents.md`로 기록되어 있습니다. |
+
+Phase 1의 ZIP·개별 PL/SQL 분석 도구는 `python3 -m alm_agent.discovery`로 실행합니다. 선택한 소스의 인벤토리와 소스 행에 근거한 정적 분석 후보를 생성합니다. [실행 방법 및 보고서 필드](docs/migration/legacy-discovery.md#phase-1-정적-분석-실행)

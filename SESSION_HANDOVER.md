@@ -1,0 +1,89 @@
+# 세션 인수인계 · 2026-12-16 KST
+
+## 최신 재개 지점 · v4 증분 031
+
+**Phase 1 정적 Discovery PASS.** 자동으로 Phase 2를 시작하지 않는다. D는 승인된 외부 discovery 디렉터리, ARCHIVE는 승인된 월별 ZIP이다. 다음 명령은 저장본과 원문 근거만 읽는다.
+
+```sh
+PYTHONPATH=src /usr/bin/python3 -B -m alm_agent.convergence "$D/monthly-v4" "$D/monthly-deep-v2.json" "$D/monthly-pilot-v3.json" "$D/monthly-v4/gate-010.json.gz"
+PYTHONPATH=src /usr/bin/python3 -B -m alm_agent.release "$D/monthly-v4" "$D/monthly-deep-v2.json" "$D/monthly-pilot-v3.json" "$D/monthly-v4/gate-010.json.gz" --samples "$ARCHIVE" "$D/monthly-phase1-v1.json"
+PYTHONPATH=src /usr/bin/python3 -B -m unittest discover -s tests
+```
+
+1. `gate-010`은 고정된 검토 기준점이다. `historical`은 당시 수치다. v2 위에 v3, v4 배치와 규칙, 001~010, 이어서 011~031을 `convergence.resume`으로 복원한다. 031의 head 시작값은 `56f5ac7859b1764d`이다. 정적 명세 567개, `work`는 빈 사전이다. 미결 ID가 필요할 때만 외부 환경에서 첫 명령에 `--queue`를 붙인다.
+2. 011~018은 기존 명세·함수·범위와 계산열 검토, 019~025는 신규 계산과 기존 계약·검증, 026~030은 행 구성·변경·조회·상태와 배치 처리, 031은 표본 재검증 및 근거 보완이다. 031 이전의 일부 변경은 기존 확인 필드 때문에 Confirmed로 집계됐다. 이력은 그대로 두고 현재 집계는 필드 차이와 고유 ID를 사용한다.
+3. 신규 근거가 있을 때만 032부터 이어간다. `evidence_requests`로 영향 범위를 조회하고 `reactivation`으로 선택한 자료 버전의 재검토안을 만든다. `apply`로 사전 검증하고 `advance(state=...)`로 반영한다. `cycle`은 검토안 선택 함수를 반복 호출한다. 근거와 업무 해석은 담당 에이전트가 제공한다. 동일 근거·처리기 부재로 중단되면 실제 잔여 큐를 확인한다.
+4. 후속 구현 승인 시 원문 연계 명세의 계산 경로별 경계 예시와 테스트를 먼저 준비한다. 외부 정의나 실제 자료가 필요한 경로는 계약과 검증 시점을 분리한다. 공통화 설계 22개는 별도 적용 범위를 유지한다. 전체 재추출이나 독립 Registry 복제는 필요 없다.
+
+## 이력 · v4 증분 010 및 릴리스 검토 저장
+
+**Phase 1 CONDITIONAL PASS.** 최초 업무 검토 395개와 부분 검토 868개가 남았다. Phase 2는 보류한다. 승인된 외부 discovery 경로를 D, 월별 원본 ZIP을 ARCHIVE로 설정한다.
+
+```sh
+PYTHONPATH=src /usr/bin/python3 -B -m alm_agent.release "$D/monthly-v4" "$D/monthly-deep-v2.json" "$D/monthly-pilot-v3.json" "$D/monthly-v4/gate-010.json.gz" --samples "$ARCHIVE" "$D/monthly-phase1-v1.json"
+PYTHONPATH=src /usr/bin/python3 -B -m unittest discover -s tests
+```
+
+1. 업무 지식 기준은 v2에 v3 증분, v4 rules와 increment-001~010을 차례로 적용한 결과다. gate-010은 해당 버전의 검토 판단과 파생 색인이다. 검토 판단은 annotations에 있다. 원문 표본을 다시 읽지 않을 때는 --samples 인자 전체를 생략한다.
+2. 다음 신규 증분은 011이다. gate-010의 queue 첫 구간부터 시작한다. 002~008 배치별 대기는 각각 41, 122, 58, 70, 34, 29, 41건이다. open_sql_candidates와 annotations.pending_conflicts를 같이 확인한다. 하위 계산이 아직 열린 제어 규칙 및 기존 부분 검토는 review에서 Partial로 찾는다.
+3. contracts의 missing은 형식상 빈 필드다. 출력 열 후보의 evidence는 저장된 expressions 문자열 안의 시작 포함, 끝 제외 위치다. 물리 컬럼 순번과 업무 동등성은 미확정이다. 초안 승격에는 기존 ID를 유지하는 버전 검토가 필요하다. 같은 논리를 새 ID로 다시 등록하지 않는다.
+4. 자료 확보 후 requests에서 기존 이슈 ID를 찾고, 원래 review 배치와 closure의 decisions 및 issue_rules로 영향을 좁힌다. 새 증분 작성 후에는 새 번호의 검토본을 생성하고 이전 판단을 명시적으로 이관한다. 이전 검토본은 이전 체인에서만 검증한다.
+
+## 이력 · v4 증분 002
+
+승인된 외부 discovery 디렉터리를 D로 지정한다. [상태](PROJECT_STATUS.md)와 [논리 분해 절차](docs/migration/logical-review.md)를 참조한다.
+
+```sh
+PYTHONPATH=src /usr/bin/python3 -B -m alm_agent.closure "$D/monthly-v4" "$D/monthly-deep-v2.json" "$D/monthly-pilot-v3.json"
+PYTHONPATH=src /usr/bin/python3 -B -m unittest discover -s tests
+```
+
+1. 검증 결과에서 증분 002와 effective_rules 합계 139를 확인한다. 원본 전체 추출은 반복하지 않는다.
+2. 먼저 divergent_links의 미연결 2구간을 호출 전후 상태와 대조한다. 이어서 배치 003의 245구간부터 분기·의존성이 큰 순서로 검토한다. 배치 번호 002부터 008까지 대기 건수는 차례로 92, 245, 121, 104, 67, 65, 50이다. 총 154개 원천의 P1 696건과 P2 48건이다.
+3. 다음 신규 검토 증분은 003이다. P0의 최초 분류 대기는 해소됐지만 부분 연결, 제어·호출 847구간, Pilot 부분 검토 13구간도 계속 추적한다. 참조 연결로 검토 이슈를 종결하지 않는다.
+4. 기존 질문 6건은 보류했다. 승인된 추가 근거 확보 후 영향 구간만 다시 확인한다. Phase 2는 시작하지 않았다.
+
+## v3 재개 순서
+
+1. 승인된 외부 discovery 디렉터리를 D로 설정한다. 아래 명령은 원본 SP를 열지 않고 기준 해시·참조와 재반영 결과를 검증한다. v1과 v2는 변경하지 않는다.
+
+```sh
+PYTHONPATH=src /usr/bin/python3 -B -m alm_agent.knowledge "$D/monthly-deep-v2.json" "$D/monthly-pilot-v3.json"
+PYTHONPATH=src /usr/bin/python3 -B -m unittest discover -s tests
+```
+
+2. 외부 monthly-pilot-v3.json의 revision.changes에서 kind=logic, review=Partially Reviewed를 필터한다. 해당 ranges와 source.index.structures의 logic 참조를 사용한다. 승인된 원본의 해시가 같을 때 해당 구간만 조회한다.
+3. 보고서 평잔 일자집합과 통화 보정, 재가격 경계·키 상태를 우선 확인한다. question이 있는 규칙 6건에서 의도를 검증한다. 관찰과 사용자 판단을 분리한다. 외부 양식·공식 코드·DDL·로그·실제 결과 의존은 자료 확보 전까지 보류한다.
+4. 기준 변경은 ID와 이전 digest를 보존하고 명세·테스트·계보 영향을 함께 기록한다. 실제 계산과 내부명은 외부에만 둔다. 이후 소규모 집합으로 확장할 때 아래 v2 업무 순서와 미검토 논리 구간을 함께 적용한다.
+
+## v2 인수인계 이력
+
+1. 승인된 Git 외부 자료 루트의 discovery/에서 monthly-deep-review-v2.md와 monthly-deep-v2.json을 먼저 읽는다. v1은 추출·비교 기준이다. monthly-phase1-v1.json은 파일·관계·테이블, monthly-business-v1.json은 컬럼·초기 규칙, monthly-review-v1.md는 집계·일별 검토에 사용한다. [초기 FAIL](docs/migration/phase1-validation.md)과 과거 자료 요청 중 월별 SP 확보 항목은 최신 상태에서 제외한다.
+2. **T02**에서 F2 계약 현금흐름의 미검토 상환·예외 경계를 먼저 좁힌다. 후속 재가격·갭의 입력이므로 F3와 연결되는 상태만 이어서 본다. 기존 규칙 ID·파일 해시·근거 행을 대조하고 승인 월별 SP에서 빠진 구간만 읽는다. T03에서 같은 근거를 재사용한다.
+3. T03~T05의 중요 분기를 선별하고 관련된 T06 계보와 T07 집계·일별 제약을 함께 보완한다. 전달 판별은 relationship과 proof를 함께 본다. 기존 status는 추론 당시 값이다. 직접 검토 수는 depth만으로 집계하지 않는다.
+4. 각 Task 종료 시 외부 discovery/에 버전별 변경분을 저장한다. 규칙 ID, 근거 위치, 관찰·추론, 미해결 사유, 검증 질문, 다음 위치를 남기고 v1·v2를 보존한다. 저장소에는 비기밀 요약만 남긴다.
+5. T08 변경분 검증 후 T09 사용자 답변을 규칙별로 기록한다. T10에서 수정 이력과 영향 범위를 반영하고 M3·M4 해소 여부 및 미확인 범위를 근거로 PASS 여부를 재판정한다. Phase 2 진입은 별도 결정이다.
+
+## 자료별 검증 한계
+
+- 월별 SP만으로 분기·예외·후속 상태, 정적 호출 및 생산·소비 근거, 집계 키와 월말 의존성을 추가 확인할 수 있다.
+- 외부 호출 내부와 동적 보고 셀 의미는 본문·공식이 필요하다. 업무 의도는 사용자 확인 대상이다. 이 부분만 자료 또는 답변 대기다.
+- 실제 순서는 배치로그, 키·정밀도는 스키마, 값 의미는 코드도메인·비표준 코드 유효값 테이블이 필요하다. 중복·집계 손실·금액 대사와 일별 재현에는 실제 금융데이터, 동일 기준일 Oracle 결과 및 일별 이벤트가 필요하다. 정적 발견의 판정과 수치 검증을 분리한다.
+
+## 구현과 결정 근거
+
+| 기존 모듈 | 현재 역할과 결정 근거 |
+| --- | --- |
+| `contracts.py`, `synthetic.py`, `engine.py`, `__main__.py` | 기준일 스냅샷, 합성 코호트 어댑터, 통화별 Decimal 잔액 예제와 CLI. 금융 엔진을 원천 테이블 및 AI에서 독립시킨다. |
+| `source_inventory.py` | 선택한 외부 파일의 상대 경로와 SHA-256을 기록해 원천 버전을 식별한다. |
+| `discovery.py`, `plsql.py` | ZIP 직접 판독, 엄격한 디코딩, 객체·관계 후보와 행 근거 추출, 콘텐츠 해시 기반 재사용. 어휘 분석의 한계를 고려해 복합 산식은 별도 업무 기록으로 대조한다. |
+
+물리 이름·근거·업무 개념을 구분하고 버전을 보존하는 방향을 유지한다. 향후 Semantic Layer, Lightweight Ontology, Knowledge Graph 및 Tool Calling은 이 근거를 재사용할 후보이며 현 체크포인트에서는 설계 방향으로만 관리한다.
+
+## 로컬 작업 상태 · v2 당시
+
+체크포인트는 단일 `main` worktree에 문서로 저장했다. HEAD는 `76d103f`이며 로컬 `origin/main`과 같은 커밋이다. 스테이징된 변경은 없다. 다음 세션은 이 작업 디렉터리에서 재개한다. 워크트리의 미커밋 파일이 인수인계 대상에 포함된다.
+
+- 수정된 기존 파일은 `ASSUMPTIONS.md`, `OPEN_QUESTIONS.md`, `PROJECT_STATUS.md`, `README.md`, `docs/migration/legacy-discovery.md`다.
+- 미추적 파일은 이 인수인계 문서, `docs/migration/phase1-validation.md`, `src/alm_agent/discovery.py`, `src/alm_agent/plsql.py`, `tests/test_discovery.py`, `tests/fixtures/synthetic/complex_batch.sql`이다.
+- v2 종료 시 저장소 루트에서 `PYTHONPATH=src /usr/bin/python3 -B -m unittest discover -s tests`로 19개 통과, 0개 실패를 확인했다. 테스트는 합성 자료를 사용한다.
