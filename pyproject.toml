@@ -12,3 +12,6 @@ dependencies = []
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[project.optional-dependencies]
+layout = ["sqlglot==26.33.0"]

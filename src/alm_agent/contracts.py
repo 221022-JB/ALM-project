@@ -9,6 +9,8 @@ from typing import Protocol, Tuple
 
 class Granularity(Enum):
     ACCOUNT = "account"
+    CUSTOMER = "customer"
+    CONTRACT = "contract"
     COHORT = "cohort"
     AGGREGATE = "aggregate"
 

@@ -1,5 +1,7 @@
 # ALM Agent
 
+Phase 2는 월별 SP 200개 기준의 연구개발 범위에서 PASS로 종료했습니다. [최종 판정](PROJECT_STATUS.md), [금융 업무 조회와 복원](docs/migration/consolidation.md), [통합 계약](docs/migration/integration.md)을 참고하세요.
+
 Oracle 10g 기반 월별 은행 자산·부채관리(ALM) 배치를 Python 금융 계산 플랫폼으로 전환하는 연구 프로젝트입니다. 장기 목표는 일별·월별 위험 측정, 동적 재무상태표, 시나리오와 최적화, 자연어 분석을 연결하는 ALM Digital Twin 및 ALM Copilot입니다.
 
 Phase 0 예제는 두 기준일의 합성 코호트 스냅샷으로 통화별 자산, 부채 및 순잔액을 계산합니다. 실행 결과에는 합성 데이터와 연구 산식 버전이 표시됩니다.

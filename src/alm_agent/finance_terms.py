@@ -1,0 +1,95 @@
+"""Reviewed navigation terms, never official aliases or replacements for legacy rules.
+
+Each term has a parent, role, purpose, expressions and reviewed rule anchors.
+A parent includes its children for discovery only. Anchor lists describe methods,
+not every rule that happens to mention the term.
+"""
+
+TERMS = {
+    "gap": ("", "family", "기간별 자산과 부채의 불일치", "갭|갭분석|gap", ""),
+    "rate_gap": ("gap", "indicator", "금리 변경에 노출되는 만기구간별 금액",
+                 "금리갭|금리만기갭|재가격갭|금리재조정갭|금리개정갭|repricing gap|interest rate gap|rate sensitivity gap",
+                 "gap-AL_M5210"),
+    "liquidity_gap": ("gap", "indicator", "현금 유출입 시점별 자금 과부족",
+                      "유동성갭|자금갭|liquidity gap|funding gap", "gap-AL_M5110"),
+    "flow": ("", "family", "원리금 등 현금흐름 구성", "현금흐름|cash flow", "account-summary rate-account-summary"),
+    "principal": ("flow", "component", "원금 상환 시점과 금액", "원금|원금상환|principal repayment", "period-principal prior-principal-date"),
+    "interest": ("flow", "component", "이자 산정과 정산", "이자|이자계산|interest calculation", "period-interest"),
+    "reset": ("interest", "event", "금리 재설정과 이자 재계산",
+              "금리개정|금리재설정|재가격|repricing|rate reset", "next-reset reset-selection scenario-repricing-route"),
+    "postpaid": ("reset", "method", "후취 변경일의 이자 정산", "후취변경일정산|postpaid repricing", "repricing"),
+    "compound": ("interest", "method", "복리 계산", "복리|compound interest", "reset-compound"),
+    "simple": ("interest", "method", "단리 계산", "단리|simple interest", "reset-simple"),
+    "day_count": ("interest", "method", "이자기간과 기준 연일수 결정", "일수계산|일수계산기준|day count|day count convention", "days-basis days-30360 year-basis coded-days"),
+    "annuity": ("principal", "method", "원리금 균등 상환액 계산", "원리금균등|원리금균등상환|annuity", "annuity-direct-uba_m5711 annuity-direct-ual_m5616 scenario-annuity-guard"),
+    "behavior": ("", "family", "계약과 다른 행동 및 잔액 변화", "고객행동|행동모형|behavioural model|behavioral model", "behaviour-shocks behaviour-limits"),
+    "core": ("behavior", "concept", "예금의 안정적인 부분과 그 만기 가정", "핵심예금|코어예금|core deposit|core deposits", "core-deposit"),
+    "core_split": ("core", "method", "대상 선정과 핵심분 및 잔여분 분리", "핵심예금배분|핵심예금만기배분|core allocation", "initial-core-split final-core-scope"),
+    "core_liquidity": ("core_split", "method", "유동성 기준 예금 만기 분배", "유동성핵심예금|liquidity core deposit", "liquid-core-scope core-allocation scenario-core-5620 simulation-core-lqdt"),
+    "core_rate": ("core_split", "method", "금리 기준 예금 만기 분배", "금리핵심예금|rate core deposit", "rate-core-scope rate-core-allocation scenario-core-5720 simulation-core-intr"),
+    "prepayment": ("behavior", "event", "약정 전 원금상환", "조기상환|중도상환|prepayment|early repayment", "prepayment rate-prepayment"),
+    "runoff": ("behavior", "method", "예금 감소 및 시나리오 유출", "예금이탈|예금감소|deposit runoff", "deposit-exit"),
+    "income": ("", "family", "이자수익성과 조달비용", "이자수익성|interest profitability", ""),
+    "nii": ("income", "indicator", "기간 이자수익과 이자비용의 차액", "NII|순이자이익|이자순이익|순이자수익|net interest income", "nii-horizon internal-risk-nii"),
+    "nim": ("income", "indicator", "순이자이익을 기준 잔액 대비 비율로 측정", "NIM|순이자마진|순이자율마진|net interest margin", "monthly-nim forecast-nim"),
+    "ftp": ("income", "method", "내부 자금이전가격 관련 스프레드", "FTP|자금이전가격|내부이전가격|funds transfer pricing", "ftp-spread-floor"),
+    "valuation": ("", "family", "현금흐름의 가치와 민감도", "가치평가|valuation", ""),
+    "pv": ("valuation", "indicator", "시점별 현금흐름의 할인 가치", "PV|현재가치|present value", "pv-weight-monthly pv-weight-simulation"),
+    "duration": ("valuation", "indicator", "시간 가중치와 금리 민감도", "듀레이션|duration", "pv-weight-monthly pv-weight-simulation"),
+    "modified_duration": ("duration", "indicator", "수익률을 반영한 듀레이션", "수정듀레이션|modified duration", "duration-adjust-monthly duration-adjust-scenario"),
+    "forward": ("valuation", "method", "미래 적용 금리 도출", "선도금리|선도이자율|forward rate", "implied-forward forward-interpolation-factors"),
+    "irrbb": ("", "family", "은행계정의 금리위험", "은행계정금리리스크|은행계정금리위험|IRRBB|interest rate risk in the banking book", "discount-gap internal-risk-nii"),
+    "eve": ("irrbb", "indicator", "자산과 부채 순경제가치", "EVE|자기자본경제가치|자본의경제적가치|economic value of equity", "economic-value internal-risk-eve discount-5210"),
+    "discount": ("valuation", "method", "충격별 할인계수 및 금액 계산", "할인계수|할인방식|discount factor|discounting", "discount-5110 discount-5210 discount-5310 discount-5410 discount-gap"),
+    "liquidity": ("", "family", "유동성 규제 보고", "유동성규제|liquidity regulation", ""),
+    "lcr": ("liquidity", "indicator", "단기 순유출에 대한 유동성 대응력", "LCR|유동성커버리지비율|유동성커버리지|liquidity coverage ratio", "lcr-public lcr-rollup report-replay"),
+    "hqla": ("lcr", "component", "고유동성자산의 인정 범위", "HQLA|고유동성자산|high quality liquid assets", ""),
+    "transfer": ("hqla", "method", "회계별 초과분과 연결 자산별 조정", "이전한도|고유동성자산이전한도|HQLA transfer limit|liquidity transfer restriction", "limit-excess limit-allocate limit-convert limit-map limit-average report-replay"),
+    "nsfr": ("liquidity", "indicator", "안정자금조달의 적정성", "NSFR|순안정자금조달비율|순안정자금조달|net stable funding ratio", "nsfr-parent nsfr-overlay nsfr-public"),
+    "scenario": ("", "family", "미래 잔액과 현금흐름 가정", "시뮬레이션|동적ALM|dynamic ALM|simulation|시나리오", "scenario-parameter-lookup simulation-creation-grid simulation-balance-delta"),
+    "stress": ("scenario", "method", "유동성 충격과 자금 대응", "유동성스트레스|유동성위기상황분석|liquidity stress test", "stress-bucket-input stress-final stress-superpose contingency-funding"),
+    "fx": ("", "method", "통화별 환산 및 고시일 결정", "환율|외화환산|foreign exchange|FX", "usd-last-quote dual-fx-strict scenario-dual-fx"),
+    "forecast": ("", "family", "시장 및 통계 예측", "시장예측|통계예측|market forecast", "seasonal-average seasonal-change correlation-stat"),
+}
+
+# Related work for exploration only. Never resolve a related measure as identical.
+RELATED = {
+    "delta_nii": ("ΔNII|delta NII|순이자이익변동|순이자이익변화", "nii"),
+    "delta_eve": ("ΔEVE|delta EVE|경제가치변동|자기자본경제가치변동", "eve"),
+    "nmd": ("NMD|무만기예금|요구불예금|non maturity deposits|non maturity deposit", "core"),
+    "pvbp": ("PVBP|DV01|basis point value", "pv duration"),
+    "reverse": ("역스트레스테스트|reverse stress testing", "stress"),
+}
+
+TERMS.update({
+    "position": ("", "concept", "계좌별 잔액과 포지션 구성", "통합계좌|잔액검증|account position|balance reconciliation", "loan-balance"),
+    "loan": ("position", "concept", "여신계좌와 상환 내역", "여신|대출|loan|상환예정", "loan-balance"),
+    "deposit": ("position", "concept", "수신계좌의 잔액", "수신계좌|deposit account", ""),
+    "security": ("position", "concept", "보유 유가증권", "유가증권|securities", ""),
+    "commitment": ("position", "concept", "미인출 한도 노출", "미사용한도|undrawn commitment", ""),
+    "balance_sheet": ("", "concept", "자산부채 현황 집계", "자산부채현황|자산부채보고서|balance sheet", ""),
+    "profit": ("income", "concept", "실적 및 손익비율", "수익성|손익비율|profitability", "profit-date-fallback"),
+    "curve": ("valuation", "concept", "기준금리 관측과 보간", "기준금리|금리곡선|yield curve|reference rate", "interior-rate-monthly interior-rate-scenario"),
+    "interpolation": ("curve", "method", "구간 내 금리 추정", "보간|interpolation", "interior-rate-monthly interior-rate-scenario"),
+    "regression": ("forecast", "method", "추정 계수에 의한 예측", "회귀분석|regression", ""),
+    "volume": ("forecast", "concept", "잔액 규모 추정", "자금량예측|volume forecast", ""),
+    "moving_average": ("volume", "method", "이동구간 평균", "이동평균|moving average", ""),
+    "seasonality": ("volume", "method", "계절별 변동 요인", "계절성|seasonality", "seasonal-change seasonal-average"),
+    "rate_forecast": ("forecast", "concept", "금리 전망", "금리예측|금리전망|rate forecast", ""),
+    "liquidity_report": ("liquidity", "process", "유동성 보고서 매핑과 집계", "유동성보고서|liquidity report", "report-cell report-currency report-replay"),
+    "projection": ("scenario", "process", "미래시점 유동성 전망", "유동성미래시점|liquidity projection", "future-scope-5670 future-scope-5671 future-scope-5450"),
+    "rate_stress": ("", "method", "위기 시 금리충격 적용", "금리위기상황분석|금리스트레스|interest rate stress", "discount-5410"),
+    "csrbb": ("", "concept", "은행계정 신용스프레드 위험", "CSRBB|credit spread risk in the banking book|신용스프레드위험", "discount-5310"),
+})
+
+TERMS.update({
+    "customer": ("", "data", "고객 기준정보 구성", "고객원장|customer master", ""),
+    "card": ("position", "data", "카드 기초자료 집계", "카드기초|card account", ""),
+    "risk_report": ("", "process", "금리 및 유동성 보고", "금리유동성리스크|금리유동성지표|ALM risk report", ""),
+    "chart": ("", "data", "과목간 분류 연결", "과목체계|chart of accounts", ""),
+    "buckets": ("", "method", "일자와 분석 구간의 대응", "만기구간|차기금리구간|maturity bucket|time bucket", ""),
+    "early_warning": ("", "indicator", "이상 징후 및 한도 모니터링", "조기경보|early warning indicator|EWI", ""),
+    "control": ("", "process", "배치 자료 점검", "데이터검증|data validation", ""),
+    "trust": ("", "concept", "신탁 원본 보전 범위", "신탁원본보전|trust principal guarantee", ""),
+    "large_funding": ("", "concept", "거액 조달 및 운용 내역", "거액조달|large funding", ""),
+})
