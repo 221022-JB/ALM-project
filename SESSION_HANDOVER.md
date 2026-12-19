@@ -1,6 +1,31 @@
-# 세션 인수인계 · 2026-12-17 KST
+# 세션 인수인계 · 2026-12-19 KST
 
-## 최신 재개 지점 · Phase 2.7 PASS · Phase 2 종료
+## 최신 재개 지점 · Phase 3.2 최종 보완 PASS
+
+1. 승인된 discovery/phase3/data-foundation/remediation/CHECKPOINT.json과 REPORT.md가 최신 기준이다. 상위 디렉터리의 CHECKPOINT.json 및 015는 변경하지 않았다. 기존 조건부 평가는 이력으로 유지한다.
+2. profiles.json이 가리키는 개별계약은 [실행 설명서](docs/migration/data-foundation.md)와 동일 옵션으로 검증한다. prior.json은 대표계좌 회귀 근거다. registry.json에서 규칙의 사례와 입력 검증 방법을 확인하고 dependency.json과 producer-tests.json에서 선행 출력 계약을 확인한다. 시험용 물리코드와 중간 행을 실측값으로 해석하지 않는다.
+3. 별도 착수 지시가 오면 날짜·일수와 원금·이자 절사 경계부터 시작해 개별계약 입력을 연결한다. 외부 정의, 실제 대사, 업무 의도 이슈와 후속 검증은 보존한다. 엔진 개발은 이번 범위에서 시작하지 않았다.
+
+## 이전 재개 지점 · Phase 3.2 CONDITIONAL PASS
+
+1. 외부 discovery/phase3/data-foundation에서 CHECKPOINT.json과 REPORT.md를 확인한다. 대화면 조회는 bank.html, 질의와 원 단위 상세값은 bank.json을 사용한다. [복원 방법](docs/migration/data-foundation.md)에 따라 large.json이 지정하는 디렉터리의 manifest와 해시를 검증한다.
+2. 조건별 증거는 deferred.json, crosschecks.json, readiness-final.json, vectors.json을 함께 본다. 기존 015를 수정하지 않는다. 상세 수치와 실행 로그, 입력 설정과 보조 가정은 Git 외부에 유지한다.
+3. 입력을 더 확보하면 영향 규칙부터 재검증한다. 회계 계정별 원금 차이, 상위계정 이력, 원장 일정 및 외부 함수, 실제 대사 키와 결과가 중요하다. 다음 개발 지시 전까지 3.3 구현을 시작하지 않는다.
+
+## 이전 재개 지점 · Phase 3.1 PASS · 설계 확장 015
+
+1. 승인된 discovery의 phase3/design/REPORT-015.md를 확인한다. [읽기 전용 복원](docs/migration/design-release.md)으로 015 헤드와 객체들을 확인한다. Phase 2의 최신 개정은 여전히 014다. 두 체인에 같은 번호로 중복 저장하지 않는다.
+2. verification-015.json.gz의 knowledge.digest는 e3b3d7d2a071f9033f5576af02d42134983f89b9a0eb7aace2d15b81d311f3a5다. 상세 원천 및 파생정보와 명세 조회 결과는 Git 외부에만 둔다. 최초 조사와 사용자 확인을 다시 수행하지 않는다.
+3. 추가 근거가 오면 기존 규칙 ID, 요청별 이력과 원천별 변경 범위를 유지한다. 외부 자료가 필요한 경로와 업무 결정은 resolution과 queues를 본다. 실제 SP 기간과 관측 기간 차이는 재현 경로에서 보유 배포본을 따른다.
+4. 다음 지시가 있을 때만 3.2에서 데이터 계약과 합성 목표의 적용 범위, 오류 경로, 독립 검증 분리부터 확인한다. 가상은행·엔진·벤치마크 구현은 아직 시작하지 않았다.
+
+## 이전 재개 지점 · Phase 3.0.1 자료 조사 PASS
+
+2026-12-19 사용자 확인을 반영한 phase3/REPORT-002.md 및 assessment-002.json을 001 위에 우선 적용한다. 의도된 추출월 차이만으로 충돌·보류·추가 요청을 만들지 않는다. 월 공통 설정은 연구 범위에서 재사용하며 명시적 유효기간, 이력과 실제 상충을 보존한다. 실적·관측값은 원시점을 유지하고 날짜별 파생 결과는 대상 시점에 맞게 산출할 대상이다. 요청 분류 변경은 없다.
+
+기존 031 및 014를 유지한다. 이번 승인 자료와 기밀 결과는 Git 외부에 있다. 승인된 discovery 아래 phase3/REPORT-001.md의 I~K와 assessment-001.json.gz의 checks부터 확인한다. requests와 impact는 검토 후보이며 기존 요청 상태는 그대로다. 동일 입력 재검사는 보고서 K를 따른다. 원천 변경 시 캐시와 혼용하지 않는다. 승인 범위는 이번 자료의 정적 조사에 한정한다. 다음 지시 전까지 Phase 3.0.2는 진행하지 않는다.
+
+## 이전 재개 지점 · Phase 2.7 PASS · Phase 2 종료
 
 [최종 판정](PROJECT_STATUS.md)은 승인 자료와 보유 월별 SP 200개의 연구개발 범위에 한정한다. Phase 3은 착수 가능하나 별도 지시 전까지 미착수다. 판정만 기록했고 지식 개정은 추가하지 않았다. 기존 Genuine Deferred와 검증 요청을 유지한다.
 

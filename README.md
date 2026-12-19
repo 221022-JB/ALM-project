@@ -1,5 +1,9 @@
 # ALM Agent
 
+Phase 3.2 [가상은행 생성·복원과 검증](docs/migration/data-foundation.md)은 로컬 연구용입니다. 금융 계산 엔진은 후속 단계에서 구현합니다.
+
+Phase 3.1의 [전환 설계](docs/architecture/transformation.md), [외부 증분 복원 및 단계별 검증 기준](docs/migration/design-release.md), [통합 로드맵](ROADMAP.md)을 참고하세요.
+
 Phase 2는 월별 SP 200개 기준의 연구개발 범위에서 PASS로 종료했습니다. [최종 판정](PROJECT_STATUS.md), [금융 업무 조회와 복원](docs/migration/consolidation.md), [통합 계약](docs/migration/integration.md)을 참고하세요.
 
 Oracle 10g 기반 월별 은행 자산·부채관리(ALM) 배치를 Python 금융 계산 플랫폼으로 전환하는 연구 프로젝트입니다. 장기 목표는 일별·월별 위험 측정, 동적 재무상태표, 시나리오와 최적화, 자연어 분석을 연결하는 ALM Digital Twin 및 ALM Copilot입니다.

@@ -1,5 +1,9 @@
 # 목표 아키텍처
 
+[가상은행 데이터 기반](../migration/data-foundation.md)은 기존 Canonical 잔액 계약과 SQL 저장 계층을 연결한다.
+
+현재 구현 설계는 [Phase 3.1 전환 구조](transformation.md)와 [검증 계약](../migration/design-release.md)을 따른다. 아래 내용은 최초 설계 배경을 보존한다.
+
 모노레포 안에 모듈러 모놀리스를 구성한다. Phase 0의 코드는 `contracts`, `synthetic`, `engine` 및 CLI로 구성된다. 아래 경계는 입력과 사용 사례가 확보되는 순서에 따라 구현한다.
 
 | 영역 | 책임과 의존성 |
